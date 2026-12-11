@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pudding Modisco — Halaman Contoh</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-alt: #eef5f3;
+      --surface: #ffffff;
+      --text: #16202a;
+      --text-muted: #526171;
+      --border: #dce5e3;
+      --primary: #0f766e;
+      --primary-hover: #0d5f59;
+      --primary-soft: #e0f2f0;
+      --placeholder-bg: #e5efed;
+      --placeholder-border: #adc7c2;
+      --shadow: 0 10px 28px rgba(22, 32, 42, 0.08);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f171a;
+      --bg-alt: #162226;
+      --surface: #1b2a2f;
+      --text: #eef4f6;
+      --text-muted: #9eb2ba;
+      --border: #2c4047;
+      --primary: #2dd4bf;
+      --primary-hover: #5eead4;
+      --primary-soft: #153835;
+      --placeholder-bg: #1e3137;
+      --placeholder-border: #3c5b63;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .brand-mark {
+      color: #0b1c1a;
+    }
+
+    .badge-contoh {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #0b1c1a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-icon {
+      padding: 9px 12px;
+      min-height: 40px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 14px 20px 18px;
+      background-color: var(--bg);
+    }
+
+    .mobile-nav.open {
+      display: block;
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-nav a {
+      display: block;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-alt);
+    }
+
+    .section-head {
+      max-width: 660px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      line-height: 1.25;
+      margin: 10px 0 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 68px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      margin: 12px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      margin-bottom: 22px;
+    }
+
+    .countdown-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .countdown-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .countdown-timer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .time-unit {
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .time-value {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-caption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Placeholder boxes */
+    .placeholder-box {
+      background-color: var(--placeholder-bg);
+      border: 2px dashed var(--placeholder-border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 6px;
+    }
+
+    .placeholder-hero {
+      min-height: 320px;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+    }
+
+    .placeholder-card {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 16px;
+    }
+
+    .placeholder-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .placeholder-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Pricing */
+    .price-tag {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 12px 0 6px;
+    }
+
+    .price-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Testimonials */
+    .quote-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin: 12px 0 18px;
+    }
+
+    .reviewer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .reviewer strong {
+      display: block;
+    }
+
+    .reviewer span {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      background-color: var(--bg);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 26, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-alt);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .qty-display {
+      min-width: 36px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .order-summary {
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .form-error {
+      color: #c62828;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    html[data-theme="dark"] .form-error {
+      color: #ff8a80;
+    }
+
+    .order-success {
+      display: none;
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .order-success.show {
+      display: block;
+    }
+
+    .order-success h4 {
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .order-success p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links,
+      .header-cta-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+    }
+  </style>
+</head>
+<body id="atas">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#atas" class="brand">
+        <span class="brand-mark">PM</span>
+        <span>Pudding Modisco</span>
+        <span class="badge-contoh">Contoh</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#keunggulan">Keunggulan</a></li>
+          <li><a href="#harga">Harga</a></li>
+          <li><a href="#testimoni">Testimoni</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="btn btn-outline btn-icon" aria-label="Ubah mode tampilan">
+          Mode Gelap
+        </button>
+        <button type="button" id="openModalHeader" class="btn btn-primary header-cta-desktop">
+          Pesan Sekarang
+        </button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileNav">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <ul>
+        <li><a href="#keunggulan" class="mobile-link">Keunggulan</a></li>
+        <li><a href="#harga" class="mobile-link">Harga</a></li>
+        <li><a href="#testimoni" class="mobile-link">Testimoni</a></li>
+      </ul>
+      <button type="button" id="openModalMobile" class="btn btn-primary" style="width: 100%;">
+        Pesan Sekarang
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge-contoh">Contoh Halaman untuk Mahasiswa &amp; Siswa SMA</span>
+          <h1>Pudding Modisco Praktis untuk Teman Belajar &amp; Istirahat</h1>
+          <p class="hero-desc">
+            Sajian dessert cup praktis yang cocok dibawa ke kampus, sekolah, atau dinikmati saat mengerjakan tugas di kos.
+            Pilih paket contoh di bawah ini melalui simulasi pemesanan.
+          </p>
+
+          <div class="countdown-box" aria-label="Hitung mundur promo contoh">
+            <div class="countdown-label">
+              <span>Simulasi Hitung Mundur Promo Pelajar</span>
+              <span class="badge-contoh">Contoh</span>
+            </div>
+            <div class="countdown-timer">
+              <div class="time-unit">
+                <span id="cdHours" class="time-value">02</span>
+                <span class="time-caption">Jam</span>
+              </div>
+              <div class="time-unit">
+                <span id="cdMinutes" class="time-value">30</span>
+                <span class="time-caption">Menit</span>
+              </div>
+              <div class="time-unit">
+                <span id="cdSeconds" class="time-value">00</span>
+                <span class="time-caption">Detik</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <button type="button" id="openModalHero" class="btn btn-primary">
+              Pesan Sekarang
+            </button>
+            <a href="#harga" class="btn btn-outline">
+              Lihat Daftar Harga
+            </a>
+          </div>
+        </div>
+
+        <div class="placeholder-box placeholder-hero" role="img" aria-label="Kotak placeholder foto produk Pudding Modisco">
+          <span class="placeholder-title">[Placeholder Foto Pudding Modisco]</span>
+          <span class="placeholder-sub">Rasio disarankan 4:3 — Kemasan Cup Siap Santap (Contoh)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Keunggulan -->
+    <section id="keunggulan" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge-contoh">Contoh Keunggulan</span>
+          <h2>3 Keunggulan Utama Pudding Modisco</h2>
+          <p>Poin berikut adalah contoh ringkasan keunggulan untuk target pelajar SMA dan mahasiswa tanpa klaim medis.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8 12l2.5 2.5L16 9"></path>
+                </svg>
+              </div>
+              <h3>1. Tekstur Lembut &amp; Siap Santap (Contoh)</h3>
+              <p>Disajikan dalam kemasan cup tertutup (contoh) sehingga praktis dinikmati di sela jam pelajaran atau jeda kuliah.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="6" width="16" height="12" rx="2"></rect>
+                  <path d="M4 10h16"></path>
+                </svg>
+              </div>
+              <h3>2. Ukuran Pas Masuk Tas (Contoh)</h3>
+              <p>Kemasan ringkas yang mudah disimpan di tas sekolah, tas kuliah, atau kulkas kamar kos tanpa memakan banyak tempat.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 3v18M3 12h18"></path>
+                </svg>
+              </div>
+              <h3>3. Pilihan Paket Ramah Pelajar (Contoh)</h3>
+              <p>Tersedia paket satuan untuk coba rasa maupun paket barengan untuk belajar kelompok bersama teman kelas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Harga -->
+    <section id="harga">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge-contoh">Contoh Daftar Harga</span>
+          <h2>Pilih Paket Pudding Modisco</h2>
+          <p>Harga di bawah ini merupakan angka contoh untuk simulasi perhitungan pada modal pemesanan.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="placeholder-box placeholder-card" aria-label="Placeholder foto paket cup satuan">
+                <span class="placeholder-title">[Placeholder Foto Cup Satuan]</span>
+                <span class="placeholder-sub">1 Cup Pudding Modisco (Contoh)</span>
+              </div>
+              <h3>Paket Satuan (Contoh)</h3>
+              <div class="price-tag">Rp10.000</div>
+              <p class="price-note">Isi 1 cup + sendok kecil</p>
+              <ul class="feature-list">
+                <li>Cocok untuk bekal istirahat sekolah atau kampus</li>
+                <li>Praktis untuk mencoba rasa pertama kali</li>
+                <li>Ukuran contoh: 120 ml per cup</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline select-package" data-pkg="Paket Satuan (Contoh)" data-price="10000">
+              Pilih Paket Ini
+            </button>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="placeholder-box placeholder-card" aria-label="Placeholder foto paket hemat pelajar">
+                <span class="placeholder-title">[Placeholder Foto Paket 3 Cup]</span>
+                <span class="placeholder-sub">3 Cup Pudding Modisco (Contoh)</span>
+              </div>
+              <h3>Paket Hemat 3 Cup (Contoh)</h3>
+              <div class="price-tag">Rp27.000</div>
+              <p class="price-note">Isi 3 cup untuk stok beberapa hari</p>
+              <ul class="feature-list">
+                <li>Pas untuk stok kulkas anak kos atau di rumah</li>
+                <li>Lebih hemat dibanding beli satuan</li>
+                <li>Total isi contoh: 3 x 120 ml</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary select-package" data-pkg="Paket Hemat 3 Cup (Contoh)" data-price="27000">
+              Pilih Paket Ini
+            </button>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="placeholder-box placeholder-card" aria-label="Placeholder foto paket belajar kelompok">
+                <span class="placeholder-title">[Placeholder Foto Paket 6 Cup]</span>
+                <span class="placeholder-sub">6 Cup Pudding Modisco (Contoh)</span>
+              </div>
+              <h3>Paket Belajar Kelompok (Contoh)</h3>
+              <div class="price-tag">Rp50.000</div>
+              <p class="price-note">Isi 6 cup untuk bareng teman</p>
+              <ul class="feature-list">
+                <li>Cocok untuk diskusi kelompok atau rapat OSIS/UKM</li>
+                <li>Bisa patungan dengan teman sekelas</li>
+                <li>Total isi contoh: 6 x 120 ml</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline select-package" data-pkg="Paket Belajar Kelompok (Contoh)" data-price="50000">
+              Pilih Paket Ini
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="badge-contoh">Contoh Testimoni</span>
+          <h2>Tanggapan Pelajar &amp; Mahasiswa (Contoh)</h2>
+          <p>Seluruh kutipan di bawah ini berlabel contoh dan tidak merepresentasikan ulasan atau data pribadi nyata.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <span class="badge-contoh">Contoh</span>
+              <p class="quote-text">"Contoh ulasan: Kemasan cup-nya praktis dibawa ke sekolah dan tidak merepotkan saat jam istirahat."</p>
+            </div>
+            <div class="reviewer">
+              <strong>Siswa SMA A (Contoh)</strong>
+              <span>Pelanggan Simulasi — Paket Satuan</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="badge-contoh">Contoh</span>
+              <p class="quote-text">"Contoh ulasan: Paket 3 cup pas untuk stok di kulkas kos saat minggu ujian atau lembur tugas."</p>
+            </div>
+            <div class="reviewer">
+              <strong>Mahasiswa B (Contoh)</strong>
+              <span>Pelanggan Simulasi — Paket Hemat 3 Cup</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="badge-contoh">Contoh</span>
+              <p class="quote-text">"Contoh ulasan: Paket 6 cup gampang dibagi saat kerja kelompok di perpustakaan atau ruang diskusi."</p>
+            </div>
+            <div class="reviewer">
+              <strong>Mahasiswa C (Contoh)</strong>
+              <span>Pelanggan Simulasi — Paket Belajar Kelompok</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Pudding Modisco (Halaman Contoh)</strong>
+        <p>Template satu file HTML tanpa tautan luar, tanpa gambar eksternal, dan tanpa data pribadi.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#atas">Atas</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#harga">Harga</a>
+        <a href="#testimoni">Testimoni</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Pesan -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="badge-contoh">Simulasi Pesan</span>
+          <h3 id="modalTitle" style="margin-top: 4px;">Form Pemesanan (Contoh)</h3>
+        </div>
+        <button type="button" id="closeModal" class="modal-close" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="pkgSelect">Pilih Paket</label>
+          <select id="pkgSelect" class="form-control">
+            <option value="Paket Satuan (Contoh)" data-price="10000">Paket Satuan (Contoh) — Rp10.000</option>
+            <option value="Paket Hemat 3 Cup (Contoh)" data-price="27000" selected>Paket Hemat 3 Cup (Contoh) — Rp27.000</option>
+            <option value="Paket Belajar Kelompok (Contoh)" data-price="50000">Paket Belajar Kelompok (Contoh) — Rp50.000</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah Paket</label>
+          <div class="qty-row">
+            <button type="button" id="qtyMinus" class="qty-btn" aria-label="Kurangi jumlah">-</button>
+            <span id="qtyValue" class="qty-display">1</span>
+            <button type="button" id="qtyPlus" class="qty-btn" aria-label="Tambah jumlah">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="buyerName">Nama Pemesan (Contoh / Inisial)</label>
+          <input id="buyerName" type="text" class="form-control" placeholder="Contoh: Mahasiswa 1" />
+        </div>
+
+        <div class="form-group">
+          <label for="orderNote">Catatan Pesanan</label>
+          <input id="orderNote" type="text" class="form-control" placeholder="Contoh: Kirim jam istirahat" />
+        </div>
+
+        <div class="order-summary">
+          <span>Estimasi Total (Contoh)</span>
+          <span id="totalPrice">Rp27.000</span>
+        </div>
+
+        <p id="formError" class="form-error">Mohon isi nama pemesan (dapat berupa nama contoh) terlebih dahulu.</p>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Buat Ringkasan Pesanan
+        </button>
+      </form>
+
+      <div id="orderSuccess" class="order-success">
+        <h4>Ringkasan Simulasi Tersimpan</h4>
+        <p id="successDetail"></p>
+        <button type="button" id="resetOrderBtn" class="btn btn-outline" style="width: 100%;">
+          Ubah / Pesan Lagi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Mode Gelap / Terang
+      var htmlEl = document.documentElement;
+      var themeToggle = document.getElementById("themeToggle");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          htmlEl.setAttribute("data-theme", "dark");
+          themeToggle.textContent = "Mode Terang";
+        } else {
+          htmlEl.removeAttribute("data-theme");
+          themeToggle.textContent = "Mode Gelap";
+        }
+      }
+
+      try {
+        var savedTheme = localStorage.getItem("modisco_theme");
+        if (savedTheme === "dark") {
+          applyTheme("dark");
+        }
+      } catch (e) {}
+
+      themeToggle.addEventListener("click", function () {
+        var isDark = htmlEl.getAttribute("data-theme") === "dark";
+        var nextTheme = isDark ? "light" : "dark";
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem("modisco_theme", nextTheme);
+        } catch (e) {}
+      });
+
+      // 2. Menu Mobile
+      var menuToggle = document.getElementById("menuToggle");
+      var mobileNav = document.getElementById("mobileNav");
+      var mobileLinks = document.querySelectorAll(".mobile-link");
+
+      menuToggle.addEventListener("click", function () {
+        var isOpen = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 3. Hitung Mundur Promo (Simulasi 2 jam 30 menit)
+      var remainingSeconds = 2 * 3600 + 30 * 60;
+      var cdHours = document.getElementById("cdHours");
+      var cdMinutes = document.getElementById("cdMinutes");
+      var cdSeconds = document.getElementById("cdSeconds");
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function renderCountdown() {
+        var hrs = Math.floor(remainingSeconds / 3600);
+        var mins = Math.floor((remainingSeconds % 3600) / 60);
+        var secs = remainingSeconds % 60;
+        cdHours.textContent = pad(hrs);
+        cdMinutes.textContent = pad(mins);
+        cdSeconds.textContent = pad(secs);
+      }
+
+      renderCountdown();
+      setInterval(function () {
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+        } else {
+          remainingSeconds = 2 * 3600 + 30 * 60;
+        }
+        renderCountdown();
+      }, 1000);
+
+      // 4. Modal Pesan & Kalkulasi Harga
+      var orderModal = document.getElementById("orderModal");
+      var closeModalBtn = document.getElementById("closeModal");
+      var openButtons = [
+        document.getElementById("openModalHeader"),
+        document.getElementById("openModalMobile"),
+        document.getElementById("openModalHero")
+      ];
+      var packageButtons = document.querySelectorAll(".select-package");
+
+      var pkgSelect = document.getElementById("pkgSelect");
+      var qtyMinus = document.getElementById("qtyMinus");
+      var qtyPlus = document.getElementById("qtyPlus");
+      var qtyValue = document.getElementById("qtyValue");
+      var totalPriceEl = document.getElementById("totalPrice");
+      var orderForm = document.getElementById("orderForm");
+      var buyerNameInput = document.getElementById("buyerName");
+      var orderNoteInput = document.getElementById("orderNote");
+      var formError = document.getElementById("formError");
+      var orderSuccess = document.getElementById("orderSuccess");
+      var successDetail = document.getElementById("successDetail");
+      var resetOrderBtn = document.getElementById("resetOrderBtn");
+
+      var qty = 1;
+
+      function formatRupiah(num) {
+        return "Rp" + num.toLocaleString("id-ID");
+      }
+
+      function updateSummary() {
+        var selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
+        var unitPrice = Number(selectedOption.getAttribute("data-price")) || 0;
+        qtyValue.textContent = String(qty);
+        totalPriceEl.textContent = formatRupiah(unitPrice * qty);
+      }
+
+      function openModal(packageName) {
+        if (packageName) {
+          for (var i = 0; i < pkgSelect.options.length; i++) {
+            if (pkgSelect.options[i].value === packageName) {
+              pkgSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        mobileNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        orderForm.style.display = "block";
+        orderSuccess.classList.remove("show");
+        formError.style.display = "none";
+        updateSummary();
+        orderModal.classList.add("open");
+      }
+
+      function closeModal() {
+        orderModal.classList.remove("open");
+      }
+
+      openButtons.forEach(function (btn) {
+        if (btn) {
+          btn.addEventListener("click", function () {
+            openModal();
+          });
+        }
+      });
+
+      packageButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openModal(btn.getAttribute("data-pkg"));
+        });
+      });
+
+      closeModalBtn.addEventListener("click", closeModal);
+      orderModal.addEventListener("click", function (e) {
+        if (e.target === orderModal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && orderModal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      pkgSelect.addEventListener("change", updateSummary);
+
+      qtyMinus.addEventListener("click", function () {
+        if (qty > 1) {
+          qty -= 1;
+          updateSummary();
+        }
+      });
+
+      qtyPlus.addEventListener("click", function () {
+        if (qty < 99) {
+          qty += 1;
+          updateSummary();
+        }
+      });
+
+      orderForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var buyer = buyerNameInput.value.trim();
+        if (!buyer) {
+          formError.style.display = "block";
+          buyerNameInput.focus();
+          return;
+        }
+        formError.style.display = "none";
+
+        var selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
+        var unitPrice = Number(selectedOption.getAttribute("data-price")) || 0;
+        var total = formatRupiah(unitPrice * qty);
+        var note = orderNoteInput.value.trim() || "Tidak ada catatan";
+
+        successDetail.textContent =
+          "Pemesan: " + buyer +
+          " | Paket: " + selectedOption.value +
+          " (x" + qty + ")" +
+          " | Catatan: " + note +
+          " | Estimasi Total: " + total +
+          ". (Ini hanya simulasi lokal, tidak ada data yang dikirim ke luar.)";
+
+        orderForm.style.display = "none";
+        orderSuccess.classList.add("show");
+      });
+
+      resetOrderBtn.addEventListener("click", function () {
+        orderSuccess.classList.remove("show");
+        orderForm.style.display = "block";
+      });
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
